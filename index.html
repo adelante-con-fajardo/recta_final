@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Recta Final! - Activismo Sergio Fajardo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e7e34;
+            --primary-light: #eafaf1;
+            --accent: #28a745;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f3f7f4;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            border-top: 8px solid var(--primary);
+        }
+
+        .badge {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+        }
+
+        /* Sección Copiar Grande */
+        .text-box {
+            background-color: var(--light);
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            margin-bottom: 15px;
+        }
+
+        .btn-copy {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--primary);
+        }
+
+        /* Redes Sociales */
+        .grid-socials {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .grid-socials { grid-template-columns: 1fr; }
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--light);
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s, background 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .social-link:hover {
+            transform: translateY(-2px);
+            background: var(--primary-light);
+            border-color: var(--accent);
+        }
+
+        /* Links de Videos y Mensajes Cortos */
+        .video-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .video-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .video-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .video-text span {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            flex: 1;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-copy-small {
+            background-color: #e2e8f0;
+            color: var(--dark);
+        }
+
+        .btn-copy-small:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-watch-small {
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .btn-watch-small:hover {
+            background-color: #000;
+        }
+
+        /* Estado Copiado */
+        .copied {
+            background-color: #17a2b8 !important;
+            color: white !important;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 30px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="badge">⚡ RECTA FINAL</div>
+        <h1>¡Colombia nos necesita!</h1>
+        <p>Solo 3 Tareas para ganar.</p>
+    </header>
+
+    <div class="card">
+        <h2>✨ 1. El Reto 3x1 (Mensaje Largo)</h2>
+        <p style="margin-bottom: 12px; font-size: 0.9rem; color: #555;">Copia este texto completo para tus cadenas de WhatsApp.</p>
+        
+        <div class="text-box" id="msgLargo">Hola, ¿cómo vas? Te comparto una reflexión muy tranquila de cara a las elecciones de este *31 de mayo*... 🍃
+
+A veces cansa ver tanta pelea y ruido en la política del país. Por eso, pensando con cabeza fría, estoy convencido de que *Sergio Fajardo es el candidato más sensato para Colombia*. 
+
+Lo que más resalto de su propuesta es esto:
+✨ *Decencia:* Ha gobernado con las manos limpias, demostrando que se pueden cuidar los recursos públicos.
+🛡️ *Seguridad:* Orden y justicia con inteligencia para recuperar la tranquilidad en las calles, con seriedad y sin populismos.
+📚 *Educación:* Su prioridad real para generar empleo y oportunidades reales para los jóvenes.
+🤝 *Unión:* No propone odio ni extremos; busca construir escuchando a todos.
+
+Ojalá este *31 de mayo* elijamos con sensatez y sin rabia. ¡Un saludo y feliz día! 👍🇨🇴</div>
+        
+        <button class="btn-copy" id="btnLargo" onclick="copiarTextoBloque('msgLargo', 'btnLargo')">
+            📋 Copiar Mensaje Completo
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>🔥 2. Copiar Frases para Redes Sociales</h2>
+        <p style="margin-bottom: 15px; font-size: 0.9rem; color: #555;">Al hacer clic en <b>"Copiar Texto"</b>, se guardará la frase limpia formateada tipo oración (minúsculas y respetando nombres propios):</p>
+        
+        <div class="video-list">
+            
+            <div class="video-item">
+                <div class="video-text">
+                    🤫 1. EL VOTO ES SECRETO: PERO MEJOR TIBIO QUE TURBIO
+                    <span>Link del video: https://vt.tiktok.com/ZSxCdgdA4/</span>
+                </div>
+                <div class="video-actions">
+                    <button class="btn-small btn-copy-small" id="btn1" onclick="copiarTextoDirecto('El voto es secreto: pero mejor tibio que turbio', 'btn1')">📋 Copiar Texto</button>
+                    <a href="https://vt.tiktok.com/ZSxCdgdA4/" target="_blank" class="btn-small btn-watch-small">🎬 Ver Video</a>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <div class="video-text">
+                    🎶 2. EL VOTO ES SECRETO (Con Juan Luis Guerra)
+                    <span>Link del video: https://vt.tiktok.com/ZSxCRYQg9/</span>
+                </div>
+                <div class="video-actions">
+                    <button class="btn-small btn-copy-small" id="btn2" onclick="copiarTextoDirecto('El voto es secreto (con Juan Luis Guerra)', 'btn2')">📋 Copiar Texto</button>
+                    <a href="https://vt.tiktok.com/ZSxCRYQg9/" target="_blank" class="btn-small btn-watch-small">🎬 Ver Video</a>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <div class="video-text">
+                    🔥 3. SI NOS ORGANIZAMOS... FAJARDO GANA EN PRIMERA VUELTA
+                    <span>Link del video: https://vt.tiktok.com/ZSxCewwyE/</span>
+                </div>
+                <div class="video-actions">
+                    <button class="btn-small btn-copy-small" id="btn3" onclick="copiarTextoDirecto('Si nos organizamos... Fajardo gana en primera vuelta', 'btn3')">📋 Copiar Texto</button>
+                    <a href="https://vt.tiktok.com/ZSxCewwyE/" target="_blank" class="btn-small btn-watch-small">🎬 Ver Video</a>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <div class="video-text">
+                    👨‍⚖️ 4. Si este país fuera serio, la competencia de Cepeda sería FAJARDO y no Abelardo
+                    <span>Link del video: https://vt.tiktok.com/ZSxCdcLvB/</span>
+                </div>
+                <div class="video-actions">
+                    <button class="btn-small btn-copy-small" id="btn4" onclick="copiarTextoDirecto('Si este país fuera serio, la competencia de Cepeda sería Fajardo y no Abelardo', 'btn4')">📋 Copiar Texto</button>
+                    <a href="https://vt.tiktok.com/ZSxCdcLvB/" target="_blank" class="btn-small btn-watch-small">🎬 Ver Video</a>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <div class="video-text">
+                    ❤️ 5. Ojalá tener 10 novios para ponerlos a votar por Fajardo
+                    <span>Link del video: https://vt.tiktok.com/ZSxCRAjDw/</span>
+                </div>
+                <div class="video-actions">
+                    <button class="btn-small btn-copy-small" id="btn5" onclick="copiarTextoDirecto('Ojalá tener 10 novios para ponerlos a votar por Fajardo', 'btn5')">📋 Copiar Texto</button>
+                    <a href="https://vt.tiktok.com/ZSxCRAjDw/" target="_blank" class="btn-small btn-watch-small">🎬 Ver Video</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📲 3. Canales Oficiales</h2>
+        <p style="margin-bottom: 15px; font-size: 0.9rem; color: #555;">Sigue y comparte contenido de Sergio Fajardo:</p>
+        <div class="grid-socials">
+            <a href="https://www.facebook.com/SergioFajardoV" target="_blank" class="social-link">🔵 Facebook</a>
+            <a href="https://x.com/sergio_fajardo" target="_blank" class="social-link">⚫ Twitter / X</a>
+            <a href="https://www.instagram.com/sergiofajardovalderrama/" target="_blank" class="social-link">📸 Instagram</a>
+            <a href="https://www.youtube.com/@SergioFajardoValderrama" target="_blank" class="social-link">📺 YouTube</a>
+            <a href="https://www.tiktok.com/@sergiofajardov" target="_blank" class="social-link">🎵 TikTok</a>
+            <a href="https://whatsapp.com/channel/0029Vb6aMx4JZg3z958VWB17" target="_blank" class="social-link" style="border-color: #25D366;">🟢 Canal WhatsApp</a>
+        </div>
+    </div>
+
+    <footer>
+        Con decencia y organización, ¡vamos a ganar! 🇨🇴
+    </footer>
+
+</div>
+
+<script>
+    // 1. Función para copiar únicamente la frase limpia ya formateada tipo oración
+    function copiarTextoDirecto(textoLimpio, idBoton) {
+        navigator.clipboard.writeText(textoLimpio).then(() => {
+            const boton = document.getElementById(idBoton);
+            boton.innerHTML = "✅ ¡Frase Copiada!";
+            boton.classList.add("copied");
+            
+            setTimeout(() => {
+                boton.innerHTML = "📋 Copiar Texto";
+                boton.classList.remove("copied");
+            }, 2000);
+        }).catch(err => {
+            alert('Error al copiar el texto: ', err);
+        });
+    }
+
+    // 2. Función para el mensaje largo de WhatsApp (copia todo el bloque)
+    function copiarTextoBloque(idContenedor, idBoton) {
+        const texto = document.getElementById(idContenedor).innerText;
+        navigator.clipboard.writeText(texto).then(() => {
+            const boton = document.getElementById(idBoton);
+            boton.innerHTML = "✅ ¡Copiado con éxito!";
+            boton.classList.add("copied");
+            
+            setTimeout(() => {
+                boton.innerHTML = "📋 Copiar Mensaje Completo";
+                boton.classList.remove("copied");
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
